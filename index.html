@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<title>Raj Kishor Maharana · Full-stack Engineer</title>
+<meta name="description" content="Raj Kishor Maharana: full-stack engineer building React + TypeScript platforms, Java/Spring Boot microservices and distributed systems.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/148688864?v=4&s=64">
+<style>
+  /* Layout: single column, sticky nav, hero + stat strip, card grid, filterable repo list */
+  :root {
+    --bg: #f4f7f7;
+    --surface: #ffffff;
+    --ink: #0f1a1c;
+    --muted: #5a6b6e;
+    --line: #dce5e6;
+    --accent: #0f766e;
+    --accent-soft: #dff2ef;
+    --shadow: 0 1px 2px rgba(15,26,28,.04), 0 8px 24px rgba(15,26,28,.06);
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1213; --surface: #151c1e; --ink: #e6eeee; --muted: #8fa1a3;
+      --line: #243033; --accent: #2dd4bf; --accent-soft: #10302d; --shadow: none;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1213; --surface: #151c1e; --ink: #e6eeee; --muted: #8fa1a3;
+    --line: #243033; --accent: #2dd4bf; --accent-soft: #10302d; --shadow: none;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, .card h3 { font-family: var(--display); text-wrap: balance; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  /* nav */
+  nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { font-family: var(--mono); font-size: 14px; text-decoration: none; font-weight: 600; }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 24px; font-size: 14px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  /* hero */
+  header.hero { padding: 88px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,.15); }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 580px; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); background: var(--surface);
+    transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .avatar {
+    width: 220px; height: 220px; border-radius: 24px; object-fit: cover;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    transform: rotate(2deg);
+  }
+  .stats { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .stat { padding: 20px 24px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 28px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  h2 { font-size: 28px; letter-spacing: -0.02em; }
+  h2 small { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 500; margin-right: 10px; }
+  .sec-head p { color: var(--muted); font-size: 14px; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .about-grid p { margin-bottom: 16px; }
+  .checks { list-style: none; }
+  .checks li { padding: 10px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 12px; font-size: 15px; }
+  .checks li::before { content: "→"; color: var(--accent); font-family: var(--mono); }
+  .scard { display: flex; gap: 6px; margin: 8px 0 20px; flex-wrap: wrap; }
+  .scard span {
+    font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .scard span b { font-size: 14px; }
+  .exploring { margin-top: 24px; padding: 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .exploring h3 { font-size: 13px; font-family: var(--mono); color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+
+  /* projects */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none; transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .card .top { display: flex; align-items: center; justify-content: space-between; }
+  .card .icon { font-size: 22px; }
+  .card .arrow { color: var(--muted); font-size: 18px; transition: transform .15s, color .15s; }
+  .card:hover .arrow { transform: translate(2px,-2px); color: var(--accent); }
+  .card h3 { font-size: 17px; letter-spacing: -0.01em; }
+  .card p { font-size: 14px; color: var(--muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .card.feature { grid-column: span 2; }
+  .card.feature ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+  .card.feature ul li::before { content: "✓ "; color: var(--accent); }
+
+  /* stack */
+  .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stack div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .stack h3 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 12px; }
+  .stack ul { list-style: none; font-size: 14px; }
+  .stack li { padding: 4px 0; }
+
+  /* repos */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button {
+    font: 500 12px var(--mono); padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  }
+  .filters button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .repos { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .repo {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 16px 20px;
+    border-bottom: 1px solid var(--line); text-decoration: none;
+  }
+  .repo:last-child { border-bottom: 0; }
+  .repo:hover { background: var(--bg); }
+  .repo .name { font-weight: 600; font-size: 15px; }
+  .repo .name .fork { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; margin-left: 8px; vertical-align: 2px; }
+  .repo .desc { grid-column: 1; font-size: 13px; color: var(--muted); }
+  .repo .meta { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  /* contact */
+  .contact { text-align: center; padding: 88px 0; }
+  .contact h2 { font-size: clamp(28px, 4vw, 44px); }
+  .contact p { color: var(--muted); margin: 12px auto 32px; max-width: 480px; }
+  .contact .actions { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .avatar { width: 140px; height: 140px; order: -1; }
+    .projects { grid-template-columns: 1fr 1fr; }
+    .stack { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    nav ul { display: none; }
+  }
+  @media (max-width: 560px) {
+    .projects, .stack { grid-template-columns: 1fr; }
+    .card.feature { grid-column: auto; }
+    .card.feature ul { grid-template-columns: 1fr; }
+    .repo { grid-template-columns: 1fr; }
+    .repo .meta { grid-row: auto; grid-column: 1; }
+    header.hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">~/mrajkishor<span>_</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#repos">Repositories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Open to opportunities</div>
+        <h1>Hi, I'm Raj Kishor.<br>I build <em>production-grade</em> systems.</h1>
+        <p class="lede">Full-stack engineer with 7.5+ years of experience building scalable frontend platforms and backend systems: React + TypeScript on the front, Java / Spring Boot / Node.js microservices and event-driven pipelines behind it.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/mrajkishor" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/rajkishormaharana" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.01-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.85h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="mailto:mrajkishor331@gmail.com">
+            <svg viewBox="0 0 16 16"><path d="M1.75 2h12.5c.97 0 1.75.78 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5C0 2.78.78 2 1.75 2zM1.5 5.04v7.21c0 .14.11.25.25.25h12.5a.25.25 0 00.25-.25V5.04L8.4 9.2a.75.75 0 01-.8 0L1.5 5.04zM14.5 3.5h-13l6.5 4.2 6.5-4.2z"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/148688864?v=4" alt="Raj Kishor Maharana">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>7.5+</b><span>years of experience</span></div>
+      <div class="stat"><b id="s-repos">27</b><span>public repositories</span></div>
+      <div class="stat"><b id="s-langs">7</b><span>languages on GitHub</span></div>
+      <div class="stat"><b id="s-followers">5</b><span>followers</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I design systems using the <b>SCARD</b> approach:</p>
+        <div class="scard">
+          <span><b>S</b>calable</span><span><b>C</b>onsistent</span><span><b>A</b>vailable</span><span><b>R</b>eliable</span><span><b>D</b>urable</span>
+        </div>
+        <p>I enjoy owning features end to end, from requirements and system design through coding, deployment and observability. I'm comfortable working across frontend, backend, infrastructure and system design, with a strong focus on clean architecture, fault tolerance and production stability.</p>
+        <div class="exploring">
+          <h3>// currently exploring</h3>
+          <div class="tags">
+            <span>Distributed job orchestration</span><span>Design systems</span><span>MSME platforms</span><span>AI-assisted learning (RAG)</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checks">
+        <li>Backend engineering with event-driven pipelines and async workflows (Kafka, Redis)</li>
+        <li>React micro-frontends with shared design systems and independent deployments</li>
+        <li>Performance optimization for high-traffic user journeys, backend services and PostgreSQL workloads</li>
+        <li>Modern React + TypeScript architectures and developer tooling</li>
+        <li>Java / Spring Boot / Node.js / Express.js microservices</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Featured projects</h2>
+      <p>Selected work across distributed systems, frontend platforms, mobile and AI.</p>
+    </div>
+    <div class="projects">
+      <a class="card feature" href="https://github.com/mrajkishor/Distributed-Task-Scheduler" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">⚙️</span><span class="arrow">↗</span></div>
+        <h3>Distributed Task Scheduler</h3>
+        <p>A distributed workflow engine for ETL pipelines and microservice orchestration, built around real-world reliability patterns for background jobs, async workflows and fault-tolerant pipelines.</p>
+        <ul>
+          <li>DAG-based task execution</li><li>Retry + exponential backoff</li>
+          <li>Dead-letter queues</li><li>Horizontal scaling</li>
+          <li>JWT authentication</li><li>Prometheus + Grafana</li>
+        </ul>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Redis</span><span>PostgreSQL</span><span>Docker</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/rdclib" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🎨</span><span class="arrow">↗</span></div>
+        <h3>RDCLib</h3>
+        <p>Shared React design component library for web and React Native: polymorphic components, token-based styling, Storybook-driven.</p>
+        <div class="tags"><span>TypeScript</span><span>React</span><span>React Native</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/Clarity" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">✍️</span><span class="arrow">↗</span></div>
+        <h3>Clarity</h3>
+        <p>Intentional planning, focused execution: goals, tasks, waves, notes and analytics. Ships as web, Expo Android and Electron desktop apps.</p>
+        <div class="tags"><span>TypeScript</span><span>React</span><span>Vite</span><span>Tailwind</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/Android-Phone-Clone" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">📱</span><span class="arrow">↗</span></div>
+        <h3>Android Phone Clone</h3>
+        <p>Move photos, videos, files and contacts from an old Android phone to a new one over Wi-Fi: checksum-verified, resumable, no duplicates.</p>
+        <div class="tags"><span>Dart</span><span>Flutter</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/varnika" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🔐</span><span class="arrow">↗</span></div>
+        <h3>Varnika</h3>
+        <p>A private WireGuard VPN client for Android: no accounts, no tracking, configs encrypted on the device.</p>
+        <div class="tags"><span>Dart</span><span>Flutter</span><span>WireGuard</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/ml-systems" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🧠</span><span class="arrow">↗</span></div>
+        <h3>ML Systems</h3>
+        <p>16 end-to-end AI/ML systems covering every phase, from NumPy to LLMs, RAG, RLHF and MLOps.</p>
+        <div class="tags"><span>Python</span><span>LLMs</span><span>MLOps</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/ShopSync" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">📦</span><span class="arrow">↗</span></div>
+        <h3>ShopSync</h3>
+        <p>Edge-powered inventory and logistics suite for MSMEs: order lifecycle, invoicing, logistics planning and AI forecasting (WIP).</p>
+        <div class="tags"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/peekChain" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🛡️</span><span class="arrow">↗</span></div>
+        <h3>PeekChain</h3>
+        <p>AST-based CLI and pre-commit hook that catches unsafe optional chaining that ESLint misses. Published on npm.</p>
+        <div class="tags"><span>JavaScript</span><span>AST</span><span>ESLint</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/Llamark" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🦙</span><span class="arrow">↗</span></div>
+        <h3>Llamark</h3>
+        <p>AI-powered pre-commit hook that injects <code>data-trackid</code> attributes into React JSX.</p>
+        <div class="tags"><span>Node.js</span><span>jscodeshift</span><span>CodeLlama</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/ecommerce-application" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🛒</span><span class="arrow">↗</span></div>
+        <h3>E-Commerce Platform</h3>
+        <p>Polyglot microservices e-commerce backend designed for scale, modularity and real-world architecture simulation.</p>
+        <div class="tags"><span>Java</span><span>Node.js</span><span>Python</span><span>Kafka</span><span>K8s</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/ecommerce-mfe" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🧩</span><span class="arrow">↗</span></div>
+        <h3>E-Commerce MFE</h3>
+        <p>Micro-frontend counterpart to the platform: one independently deployable app per domain.</p>
+        <div class="tags"><span>React</span><span>Nx</span><span>Module Federation</span></div>
+      </a>
+      <a class="card" href="https://github.com/mrajkishor/microservices-ddd" target="_blank" rel="noopener">
+        <div class="top"><span class="icon">🏛️</span><span class="arrow">↗</span></div>
+        <h3>Microservices DDD</h3>
+        <p>Domain-Driven Design case study: 8 bounded contexts, aggregates, CQRS, sagas, domain events and the outbox pattern.</p>
+        <div class="tags"><span>DDD</span><span>CQRS</span><span>.NET / C#</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tech stack</h2></div>
+    <div class="stack">
+      <div><h3>Backend</h3><ul><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express.js</li><li>Kafka</li><li>Redis</li></ul></div>
+      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Next.js</li><li>React Native</li><li>Redux Toolkit</li><li>React Query</li></ul></div>
+      <div><h3>Data / Infra</h3><ul><li>PostgreSQL</li><li>Cassandra</li><li>Docker</li><li>AWS</li><li>Kubernetes</li></ul></div>
+      <div><h3>Architecture</h3><ul><li>Microservices</li><li>Event-driven systems</li><li>Distributed workflows</li><li>Micro-frontends</li><li>Design systems</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="repos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>All repositories</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="repos" id="repo-list"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's build something reliable.</h2>
+    <p>Open to full-stack, frontend platform and distributed systems roles. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:mrajkishor331@gmail.com">mrajkishor331@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/rajkishormaharana" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mrajkishor" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Raj Kishor Maharana</span>
+    <span id="synced">Repository data from GitHub</span>
+  </div>
+</footer>
+
+<script>
+  // Snapshot of public repos (used if the live GitHub API call fails or is rate-limited).
+  const SNAPSHOT = [
+    ["Android-Phone-Clone","Dart",0,0,false,"2026-11-08","Move everything from your old Android phone to your new one over Wi-Fi: photos, videos, music, documents, files and contacts."],
+    ["varnika","Dart",0,0,false,"2026-11-08","VPN System Design"],
+    ["Distributed-Task-Scheduler","Java",2,2,false,"2026-08-09","A scalable, fault-tolerant distributed task scheduler built with Java, Spring Boot, Kafka, Redis, and Docker."],
+    ["mrajkishor.github.io","HTML",0,0,false,"2026-08-02","mrajkishor.github.io"],
+    ["SARAL",null,0,0,true,"2026-07-16","SARAL AI (Simplified & Automated Research & Learning) turns dense academic papers into engaging, accessible formats."],
+    ["ml-systems","Python",0,0,false,"2026-07-13","16 projects covering every phase, from NumPy to LLMs, RAG, RLHF, and MLOps"],
+    ["Clarity","TypeScript",0,0,false,"2026-07-13","Productivity App"],
+    ["AzureDevOps-Zero-to-Hero",null,0,0,true,"2026-07-05","Artifacts, agendas and resources for the Azure DevOps Zero to Hero series."],
+    ["dsai-gate",null,0,0,true,"2026-07-02","Resources primarily for GATE DA and AI"],
+    ["microservices-ddd","HTML",0,0,false,"2026-06-22","Domain-Driven Design architecture case study for an e-commerce platform: 8 bounded contexts, CQRS, sagas, outbox pattern."],
+    ["House-Price-Prediction",null,0,0,false,"2026-05-31",""],
+    ["realtime_chat_system","Dockerfile",0,0,false,"2026-05-30",""],
+    ["Enterprise-Search","HTML",0,0,false,"2026-05-29",""],
+    ["audiocraft",null,0,0,true,"2026-04-26","Library for audio processing and generation with deep learning (EnCodec, MusicGen)."],
+    ["mrajkishor",null,0,0,false,"2026-02-04","Config files for my GitHub profile."],
+    ["calendar-component","TypeScript",0,0,false,"2026-01-01",""],
+    ["rdclib","TypeScript",0,0,false,"2025-12-31","React Design Component Library (Web and Native)"],
+    ["Photography-Portfolio",null,0,0,true,"2025-08-19","Vite + React + Tailwind"],
+    ["ShopSync",null,0,0,false,"2025-05-15","Edge-Powered Inventory and Logistics Suite"],
+    ["Llamark","JavaScript",0,0,false,"2025-05-13","Llamark: AI-powered data-trackid injector for React apps"],
+    ["peekChain","HTML",0,0,false,"2025-05-09","AST-based JavaScript safeguard for detecting unsafe optional chaining."],
+    ["ecommerce-mfe",null,0,0,false,"2025-04-16",""],
+    ["ecommerce-application",null,0,0,false,"2025-04-13","An Amazon-scale, microservices-based e-commerce platform built with Java, Node.js, Python, Kafka, and Kubernetes."],
+    ["String-Calculator","Java",0,0,false,"2024-10-17","A Test-Driven Development (TDD) implementation of a String Calculator in Java."],
+    ["system-design-primer",null,0,0,true,"2024-06-03","Learn how to design large-scale systems."],
+    ["TimeTally","JavaScript",0,0,false,"2024-05-11","A basic open source project to track time spent on tasks."],
+    ["Movie-Lobby-OTT-API","HTML",0,0,false,"2023-12-12",""]
+  ].map(([name, language, stars, forks, fork, updated, description]) => ({ name, language, stars, forks, fork, updated, description }));
+
+  const LANG_COLORS = {
+    Dart: "#00B4AB", Java: "#b07219", HTML: "#e34c26", Python: "#3572A5", TypeScript: "#3178c6",
+    JavaScript: "#f1e05a", Dockerfile: "#384d54", "C#": "#178600", Go: "#00ADD8", CSS: "#563d7c"
+  };
+  const USER = "mrajkishor";
+  let repos = SNAPSHOT, filter = "All";
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fmtDate = d => new Date(d).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+
+  function renderFilters() {
+    const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
+    document.getElementById("s-langs").textContent = langs.length;
+    const opts = ["All", "Sources", "Forks", ...langs];
+    if (!opts.includes(filter)) filter = "All";
+    document.getElementById("filters").innerHTML = opts.map(o =>
+      `<button class="${o === filter ? "on" : ""}" data-f="${esc(o)}">${esc(o)}</button>`).join("");
+  }
+
+  function renderRepos() {
+    const list = repos.filter(r =>
+      filter === "All" ? true :
+      filter === "Sources" ? !r.fork :
+      filter === "Forks" ? r.fork : r.language === filter);
+    document.getElementById("repo-list").innerHTML = list.map(r => `
+      <a class="repo" href="https://github.com/${USER}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener">
+        <span class="name">${esc(r.name)}${r.fork ? '<span class="fork">fork</span>' : ""}</span>
+        <span class="meta">
+          ${r.language ? `<span><i class="dot" style="background:${LANG_COLORS[r.language] || "#8b949e"}"></i>${esc(r.language)}</span>` : ""}
+          ${r.stars ? `<span>★ ${r.stars}</span>` : ""}
+          ${r.forks ? `<span>⑂ ${r.forks}</span>` : ""}
+          <span>${fmtDate(r.updated)}</span>
+        </span>
+        <span class="desc">${esc(r.description) || "<i>No description</i>"}</span>
+      </a>`).join("");
+  }
+
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f; renderFilters(); renderRepos();
+  });
+
+  renderFilters(); renderRepos();
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Refresh with live data from the public GitHub API (falls back to snapshot silently).
+  (async () => {
+    try {
+      const [u, r] = await Promise.all([
+        fetch(`https://api.github.com/users/${USER}`).then(x => x.ok ? x.json() : Promise.reject()),
+        fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`).then(x => x.ok ? x.json() : Promise.reject())
+      ]);
+      document.getElementById("s-repos").textContent = u.public_repos;
+      document.getElementById("s-followers").textContent = u.followers;
+      repos = r.map(x => ({ name: x.name, language: x.language, stars: x.stargazers_count, forks: x.forks_count,
+                            fork: x.fork, updated: x.pushed_at || x.updated_at, description: x.description }));
+      renderFilters(); renderRepos();
+      document.getElementById("synced").textContent = "Repository data live from GitHub";
+    } catch (_) { /* keep snapshot */ }
+  })();
+</script>
+</body>
+</html>
