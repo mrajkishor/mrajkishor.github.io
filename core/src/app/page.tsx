@@ -98,7 +98,7 @@ export default function Home() {
             <ScrollReveal>
               <div>
                 <p className="dropcap" style={{ fontSize: '17px', lineHeight: 1.75, color: 'var(--ink)', marginBottom: '1.1rem' }}>
-                  Seven and a half years ago someone handed me a legacy SOAP monolith and a deadline.
+                  Eight years ago someone handed me a legacy SOAP monolith and a deadline.
                   I have not fully recovered — but the monolith has. It&apos;s microservices now, and everyone&apos;s
                   much happier, especially me. Since then I&apos;ve built Micro Frontend platforms for a Fortune 500
                   telecom giant, wired RAG pipelines into an enterprise Identity Governance platform, and shipped
