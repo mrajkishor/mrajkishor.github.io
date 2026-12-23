@@ -5,7 +5,7 @@
 <title>Page moved</title>
 <script>
   // Send the old site's page addresses to the matching view.
-  var views = { about: 'about', work: 'experience', projects: 'projects', contact: 'contact' };
+  var views = { about: 'about', work: 'experience', projects: 'projects' };
   var page = location.pathname.split('/')[1];
   location.replace('/' + (views[page] ? '#' + views[page] : ''));
 </script>
